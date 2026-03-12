@@ -1,0 +1,173 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Black Bull Gym - Join Now</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#111;
+    color:white;
+}
+
+/* Navbar */
+nav{
+    background:black;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#ff3c00;
+    font-size:22px;
+    font-weight:bold;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#ff3c00;
+}
+
+/* Join Form Section */
+.join-section{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:90%%;
+}
+
+.join-container{
+    background:#222;
+    padding:40px;
+    width:350px;
+    border-radius:10px;
+    box-shadow:0 0 20px rgba(144, 30, 30, 0.6);
+    text-align:center;
+}
+
+.join-container h2{
+    margin-bottom:20px;
+    color:#ff3c00;
+}
+
+.join-container input,
+.join-container select{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:5px;
+}
+
+.join-container button{
+    width:100%;
+    padding:12px;
+    background:#ff3c00;
+    border:none;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    border-radius:5px;
+    transition:0.3s;
+}
+
+.join-container button:hover{
+    background:white;
+    color:black;
+}
+
+.success-msg{
+    margin-top:15px;
+    color:#00ff88;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo">Black Bull Gym</div>
+    <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'membership' %}">Membership</a></li>
+        <li><a href="{% url 'attendance' %}">Attendance</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+        <li><a href="{% url 'admin_login' %}">Admin</a></li>
+    </ul>
+</nav>
+
+<!-- Join Section -->
+<div class="join-section">
+    <div class="join-container">
+        <h2>Gym Membership Registration</h2>
+    <form method="POST">
+{% csrf_token %}
+
+<input type="text" name="name" placeholder="Full Name" required>
+
+<input type="number" name="age" placeholder="Age" required>
+
+<input type="tel" name="phone" placeholder="Mobile Number" required>
+
+<input type="email" name="email" placeholder="Email Address" required>
+
+<select name="plan" required>
+<option value="">Select Plan</option>
+<option>Basic</option>
+<option>Standard</option>
+<option>Premium</option>
+</select>
+
+<input type="date" name="start_date" required>
+
+<input type="date" name="end_date" required>
+
+<select name="payment_method" required>
+    <option value="">Select Payment Method</option>
+    <option value="online">Online</option>
+    <option value="offline">Offline</option>
+</select>
+
+
+<button type="submit">Register Now</button>
+
+</form>
+{% if success %}
+<p class="success-msg">{{success}}</p>
+{% endif %}
+        
+
+        <div class="success-msg" id="successMsg"></div>
+    </div>
+</div>
+
+
+
+</body>
+</html>

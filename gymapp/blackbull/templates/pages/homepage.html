@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Black Bull Gym</title>
+    
+</head><link rel="stylesheet" href="{% static "file/style/style.css" %}">
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">Black Bull Gym</div>
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'membership' %}">Membership</a></li>
+            <li><a href="{% url 'attendance' %}">Attendance</a></li> 
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+            <li><a href="{% url 'admin_login' %}" class="login-btn">Admin Login</a></li>
+        </ul>
+    </nav>
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Transform Your Body</h1>
+        <p>Join the best fitness center in your city</p>
+        <button onclick="window.location.href='{% url 'join' %}'">Join Now</button>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="card">
+            <h3> Modern Equipment</h3>
+            <p>High quality machines and weights.</p>
+        </div>
+
+        <div class="card">
+            <h3> Personal Training</h3>
+            <p>Certified trainers to guide you.</p>
+        </div>
+
+        <div class="card">
+            <h3> Easy Attendance</h3>
+            <p>Track your workout attendance easily.</p>
+        </div>
+    </section>
+
+  <footer>
+        <p>© 2026 Black Bull Gym | All Rights Reserved</p>
+    
+    </footer>
+  
+    
+</body><script src="{% static "file/home.js" %}"></script>
+</html>

@@ -1,0 +1,210 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact - Black Bull Gym</title>
+    <link rel="stylesheet" href="{% static 'file/contact.css' %}">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+    <h2>Black Bull Gym</h2>
+    <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'membership' %}">Membership</a></li>
+        <li><a href="{% url 'join' %}">Join</a></li>
+        <li><a href="{% url 'attendance' %}">Attendance</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Contact Section -->
+<section class="contact">
+
+    <h1>Contact Us</h1>
+
+    <div class="contact-container">
+
+        <!-- Address -->
+        <div class="contact-box">
+            <h3>📍 Address</h3>
+            <p>
+            Black Bull Gym<br>
+            Shenbakkam<br>
+            Vellore, Tamil Nadu 632008
+            </p>
+        </div>
+
+        <!-- Phone -->
+        <div class="contact-box">
+            <h3>📞 Phone</h3>
+            <p>+91 8807304994</p>
+        </div>
+
+        <!-- Email -->
+        <div class="contact-box">
+            <h3>📧 Email</h3>
+            <p>blackbullgym@gmail.com</p>
+        </div>
+
+    </div>
+
+    <!-- Contact Form -->
+    <div class="form-box">
+
+        <h2>Send Message</h2>
+
+        <form>
+
+            <input type="text" placeholder="Your Name" required>
+
+            <input type="email" placeholder="Your Email" required>
+
+            <textarea placeholder="Your Message"></textarea>
+
+            <button type="submit">Send Message</button>
+
+        </form>
+
+    </div>
+
+</section>
+<style>
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Navbar */
+
+nav{
+    background:#000;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:16px;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#ff4d00;
+}
+
+/* Contact Section */
+
+.contact{
+    padding:60px 10%;
+    background:#f5f5f5;
+    min-height:100vh;
+}
+
+.contact h1{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:40px;
+}
+
+/* Contact Boxes */
+
+.contact-container{
+    display:flex;
+    justify-content:space-around;
+    flex-wrap:wrap;
+    margin-bottom:40px;
+}
+
+.contact-box{
+    background:white;
+    padding:25px;
+    width:250px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.contact-box:hover{
+    transform:translateY(-5px);
+}
+
+/* Form */
+
+.form-box{
+    width:100%;
+    max-width:500px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.form-box h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+form input,
+form textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #1b1818;
+    border-radius:5px;
+    font-size:14px;
+}
+
+form textarea{
+    height:120px;
+    resize:none;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#ff4d00;
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e63e00;
+}
+</style>
+<script>// Form submit message
+
+document.querySelector("form").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    alert("Thank you! Your message has been sent.");
+
+    this.reset();
+
+});
+</script>
+</body>
+</html>

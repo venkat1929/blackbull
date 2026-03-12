@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gym Attendance - Black Bull Gym</title>
+    <link rel="stylesheet" href="attendance.css">
+</head>
+<body>
+
+<!-- Navbar -->
+ <nav>
+        <div class="logo">Black Bull Gym</div>
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'membership' %}">Membership</a></li>
+            <li><a href="{% url 'attendance' %}">Attendance</a></li> 
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+            <li><a href="{% url 'admin_login' %}" class="login-btn">Admin Login</a></li>
+        </ul>
+    </nav>
+
+<!-- Attendance Section -->
+<div class="container">
+    <h1>Member Attendance</h1>
+
+    <input type="text" id="name" placeholder="Enter Member Name">
+
+    <button onclick="markAttendance()">Mark Attendance</button>
+
+    <h2>Today's Attendance</h2>
+    <ul id="attendanceList"></ul>
+</div>
+<style>body{
+    font-family: Arial;
+    margin:0;
+    background:#111;
+    color:white;
+}
+
+/* Navbar */
+nav{
+    background:#000;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav .logo{
+    font-size:22px;
+    font-weight:bold;
+    color:red;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+}
+
+nav ul li{
+    margin-left:20px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:16px;
+}
+
+nav ul li a:hover{
+    color:red;
+}
+
+/* Attendance Section */
+
+.container{
+    text-align:center;
+    margin-top:50px;
+}
+
+input{
+    padding:10px;
+    width:250px;
+    margin:10px;
+}
+
+button{
+    padding:10px 20px;
+    background:red;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:darkred;
+}
+
+ul{
+    list-style:none;
+    margin-top:20px;
+}
+
+li{
+    padding:8px;
+}</style>
+
+<script >function markAttendance(){
+
+    let name = document.getElementById("name").value;
+
+    if(name === ""){
+        alert("Enter Member Name");
+        return;
+    }
+
+    let list = document.getElementById("attendanceList");
+
+    let li = document.createElement("li");
+
+    li.textContent = name + " - Present";
+
+    list.appendChild(li);
+
+    document.getElementById("name").value = "";
+}</script>
+
+</body>
+</html>

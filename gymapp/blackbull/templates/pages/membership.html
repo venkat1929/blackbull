@@ -1,0 +1,254 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Black Bull Gym - Membership</title>
+    
+</head>
+<body>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #111;
+            color: white;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background: black;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff3c00;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ff3c00;
+        }
+
+        /* Membership Section */
+        .membership {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .membership h1 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .membership p {
+            margin-bottom: 40px;
+            color: #bbb;
+        }
+
+        .plans {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .plan-card {
+            background: #222;
+            padding: 30px;
+            width: 280px;
+            border-radius: 12px;
+            transition: 0.4s;
+            position: relative;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 20px #ff3c00;
+        }
+
+        .plan-card h2 {
+            margin-bottom: 10px;
+        }
+
+        .plan-card h3 {
+            margin-bottom: 20px;
+            color: #ff3c00;
+        }
+
+        .plan-card ul {
+            list-style: none;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .plan-card ul li {
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        .plan-card button {
+            width: 100%;
+            padding: 12px;
+            background: #ff3c00;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .plan-card button:hover {
+            background: white;
+            color: black;
+        }
+
+        /* Popular Highlight */
+        .popular {
+            border: 2px solid #ff3c00;
+        }
+
+        .badge {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            background: #ff3c00;
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: black;
+            margin-top: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .plans {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    
+    </style>
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">Black Bull Gym</div>
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'membership' %}">Membership</a></li>
+            <li><a href="{% url 'attendance' %}">Attendance</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+            <li><a href="{% url 'admin_login' %}">Admin Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- Membership Section -->
+    <section class="membership">
+        <h1>Choose Your Plan</h1>
+        <p>Select the perfect fitness package</p>
+
+        <div class="plans">
+
+            <div class="plan-card">
+                <h2>Basic Plan</h2>
+                <h3>₹999 / Month</h3>
+                <ul>
+                    <li>✔ Gym Floor Access</li>
+                    <li>✔ Weight Training</li>
+                    <li>❌ Cardio Machines</li>
+                    <li>❌ Personal Trainer</li>
+                </ul>
+                <a href="{% url 'join' %}">
+    <button>Join Now</button>
+</a>
+            </div>
+
+            <div class="plan-card popular">
+                <span class="badge">Most Popular</span>
+                <h2>Standard Plan</h2>
+                <h3>₹1999 / 3 Months</h3>
+                <ul>
+                    <li>✔ Full Gym Access</li>
+                    <li>✔ Weight Training</li>
+                    <li>✔ Limited Cardio (30 mins/day)</li>
+                    <li>✔ Trainer Guidance</li>
+                </ul>
+                <a href="{% url 'join' %}">
+    <button>Join Now</button>
+</a>
+            </div>
+
+            <div class="plan-card">
+                <h2>Premium Plan</h2>
+                <h3>₹4999 / 6 Months</h3>
+                <ul>
+                    <li>✔ Unlimited Gym Access</li>
+                    <li>✔ All Cardio Machines</li>
+                    <li>✔ Personal Trainer</li>
+                    <li>✔ Custom Diet Plan</li>
+                </ul>
+                <a href="{% url 'join' %}">
+    <button>Join Now</button>
+</a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Black Bull Gym | All Rights Reserved
+    </footer>
+<script>
+    
+        function selectPlan(button, planName) {
+
+            // Remove previous selection
+            let cards = document.querySelectorAll(".plan-card");
+            cards.forEach(card => {
+                card.style.border = "";
+            });
+
+            // Highlight selected card
+            button.closest(".plan-card").style.border = "2px solid #00ff88";
+
+            alert("You selected " + planName + " Plan.\nCardio access depends on selected membership.");
+        }
+   
+        function openJoinPage(planName) {
+            alert("Redirecting to join page for " + planName + " Plan.");
+            // Here you can add code to redirect to the actual join page
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Black Bull Gym - Admin Dashboard</title>
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#111;
+color:white;
+}
+
+/* Navbar */
+
+nav{
+background:black;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+color:#ff3c00;
+font-size:22px;
+font-weight:bold;
+}
+
+.logout{
+background:#ff3c00;
+border:none;
+padding:8px 15px;
+color:white;
+cursor:pointer;
+border-radius:5px;
+}
+
+/* Dashboard */
+
+.dashboard{
+padding:40px;
+text-align:center;
+}
+
+.dashboard h1{
+margin-bottom:40px;
+}
+
+/* Cards */
+
+.cards{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+}
+
+.card{
+background:#222;
+padding:30px;
+width:220px;
+border-radius:10px;
+transition:0.3s;
+box-shadow:0 0 10px rgba(0,0,0,0.5);
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 15px #ff3c00;
+}
+
+.card h2{
+margin-bottom:10px;
+}
+
+.card button{
+margin-top:15px;
+padding:10px;
+width:100%;
+border:none;
+background:#ff3c00;
+color:white;
+cursor:pointer;
+border-radius:5px;
+}
+
+.card button:hover{
+background:white;
+color:black;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+ <nav>
+    <div class="logo">Black Bull Gym</div>
+    <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'membership' %}">Membership</a></li>
+        <li><a href="{% url 'attendance' %}">Attendance</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+        <li><a href="{% url 'admin_login' %}">Admin</a></li>
+    </ul>
+</nav>
+
+<nav>
+<div class="logo">Black Bull Gym - Admin</div>
+
+<a href="{% url 'home' %}">
+<button class="logout">Logout</button>
+</a>
+
+</nav>
+
+<!-- Dashboard -->
+
+<div class="dashboard">
+
+<h1>Admin Dashboard</h1>
+
+<div class="cards">
+
+<div class="card">
+<h2>Members</h2>
+<p>View all gym members</p>
+<a href="#">
+<button>View Members</button>
+</a>
+</div>
+
+<div class="card">
+<h2>Add Member</h2>
+<p>Register new member</p>
+<a href="{% url 'join' %}">
+<button>Add Member</button>
+</a>
+</div>
+
+<div class="card">
+<h2>Attendance</h2>
+<p>Track member attendance</p>
+<a href="{% url 'attendance' %}">
+<button>View Attendance</button>
+</a>
+</div>
+
+<div class="card">
+<h2>Membership</h2>
+<p>Manage gym plans</p>
+<a href="{% url 'membership' %}">
+<button>View Plans</button>
+</a>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
